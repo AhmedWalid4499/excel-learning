@@ -29,22 +29,31 @@
   <h1>Excel, from first<br>formula to dynamic arrays.</h1>
   <p class="lead">Excel is where most delivery analysis starts. This track builds in three tiers — start at the basics, level up to lookups and PivotTables, then reach for the modern array functions. Every example uses the sample workbook, so download it and follow along in a real sheet.</p>
   <div class="pills" style="margin-top:22px">
-    <a class="dl" href="assets/data/dpm_projects.xlsx" download>⬇ Sample workbook (.xlsx)</a>
+    <a class="dl" href="assets/data/dpm_projects.xlsx" download>⬇ Training workbook (.xlsx)</a>
+    <a class="dl ghost" href="assets/data/dpm_messy_data.xlsx" download>⬇ Messy workbook — for Power Query (.xlsx)</a>
     <a class="dl ghost" href="assets/data/dpm_projects.csv" download>⬇ CSV</a>
-    <a class="dl ghost" href="assets/data/dpm_messy_data.csv" download>⬇ Messy CSV (for Power Query)</a>
   </div>
-  <p class="hint" style="color:var(--muted);font-size:.9rem;margin-top:14px">The data lives on the <strong>Projects</strong> sheet, columns A–Q, rows 2–73. Make a Table out of it (<kbd>Ctrl</kbd>+<kbd>T</kbd>) before you start — you'll see why below.</p>
+  <p class="hint" style="color:var(--muted);font-size:.9rem;margin-top:14px">The data lives on the <strong>Projects</strong> sheet, columns A–Q, rows 2–73. There's a <strong>TASKS</strong> tab in the training workbook with drills to try — keys are further down this page. Make a Table out of the data (<kbd>Ctrl</kbd>+<kbd>T</kbd>) before you start.</p>
 </div></header>
 
 <section><div class="wrap">
   <span class="eyebrow">Functions by level</span>
   <h2 style="font-size:2rem;margin:.2em 0 .2em">Build your formula vocabulary</h2>
-  <p class="lead">Pick a tier. Each function has a worked example on the sample data and a task to try yourself before revealing the answer.</p>
+  <p class="lead">This track is split into <strong>three levels</strong> — tap any card to switch. Start at Level 1 and climb. Each function has a worked example on the sample data and a task to try yourself before revealing the answer.</p>
 
   <div class="tiers" data-tiers="x" role="tablist">
-    <button class="tier-btn" data-tier="basic" aria-selected="true"><span class="lvl">LVL 1</span>Basic</button>
-    <button class="tier-btn" data-tier="inter" aria-selected="false"><span class="lvl">LVL 2</span>Intermediate</button>
-    <button class="tier-btn" data-tier="adv" aria-selected="false"><span class="lvl">LVL 3</span>Advanced</button>
+    <button class="tier-btn" data-tier="basic" aria-selected="true" role="tab">
+      <span class="lvl">1</span>
+      <span class="tier-txt"><b>Basic</b><small>Totals, IF, joining text, references</small></span>
+    </button>
+    <button class="tier-btn" data-tier="inter" aria-selected="false" role="tab">
+      <span class="lvl">2</span>
+      <span class="tier-txt"><b>Intermediate</b><small>COUNTIFS, XLOOKUP, PivotTables</small></span>
+    </button>
+    <button class="tier-btn" data-tier="adv" aria-selected="false" role="tab">
+      <span class="lvl">3</span>
+      <span class="tier-txt"><b>Advanced</b><small>FILTER, LET, LAMBDA, dynamic arrays</small></span>
+    </button>
   </div>
 
   <!-- ===================== BASIC ===================== -->
@@ -392,20 +401,110 @@ R2 :  =O2/$O$74      // then format column R as Percentage, fill down</span></di
 
   <div class="note"><span class="ic">i</span><div>Behind the steps is the <strong>M</strong> language (View ▸ Advanced Editor). You rarely write it by hand at first, but it's worth peeking to see what each click generated.</div></div>
 
-  <div class="try"><p class="q">Try it — the messy file</p>
-    <p>Open a blank workbook ▸ <strong>Data ▸ From Text/CSV</strong> ▸ pick <span class="mono">dpm_messy_data.csv</span>. In the Power Query editor, fix it: promote headers, set <em>Order Date</em> to Date, set <em>FTE Days</em> to Decimal, <em>Trim</em> &amp; <em>Capitalize</em> the Customer column, set Status to lowercase then Capitalize, remove duplicate rows, and fill any blank Country. Then Close &amp; Load.</p>
-    <details class="reveal"><summary>Show the step order</summary><div class="ans">
+  <div class="try"><p class="q">Try it — clean the messy workbook</p>
+    <p>Download the <strong>Messy workbook</strong> at the top of this page and open a blank file ▸ <strong>Data ▸ Get Data ▸ From File ▸ From Excel Workbook</strong> ▸ pick it ▸ select the <span class="mono">DATA</span> sheet ▸ <em>Transform Data</em>. (Or use <strong>Data ▸ From Text/CSV</strong> with the messy CSV.) The <span class="mono">START HERE</span> sheet lists what's wrong. Fix every issue in the query, then Close &amp; Load.</p>
+    <details class="reveal"><summary>Show the answer key (step order)</summary><div class="ans">
       <ol style="margin:.4em 0 .6em 1.1em">
-        <li><strong>Use First Row as Headers</strong> (Transform)</li>
-        <li>Select <em>Order Date</em> ▸ Data Type ▸ <strong>Date</strong> (using Locale → English UK so dd/mm/yyyy parses)</li>
-        <li>Select <em>FTE Days</em> ▸ Data Type ▸ <strong>Decimal Number</strong> (Replace Values "," → "." first if needed)</li>
-        <li>Select <em>Customer</em> ▸ Transform ▸ Format ▸ <strong>Trim</strong>, then <strong>Capitalize Each Word</strong></li>
-        <li>Select <em>Status</em> ▸ Format ▸ <strong>lowercase</strong> ▸ then <strong>Capitalize Each Word</strong> (normalises "in-progress", "DELIVERED")</li>
-        <li>Home ▸ <strong>Remove Rows ▸ Remove Duplicates</strong></li>
-        <li>Select <em>Country</em> ▸ Transform ▸ <strong>Fill ▸ Down</strong> (or Replace blanks)</li>
-        <li>Home ▸ <strong>Close &amp; Load</strong></li>
+        <li><strong>Use First Row as Headers</strong> (Transform) — turn the top row into column names.</li>
+        <li><em>Order Date</em> ▸ Data Type ▸ <strong>Date</strong> (use <em>Using Locale → English (UK)</em> so dd/mm/yyyy parses correctly).</li>
+        <li><em>FTE Days</em> ▸ <strong>Replace Values</strong> "," → "." first, then Data Type ▸ <strong>Decimal Number</strong>.</li>
+        <li><em>Customer</em> ▸ Transform ▸ Format ▸ <strong>Trim</strong>, then <strong>Capitalize Each Word</strong> (kills " harman international " → "Harman International").</li>
+        <li><em>Status</em> ▸ Format ▸ <strong>lowercase</strong> then <strong>Capitalize Each Word</strong> (unifies "DELIVERED", "in-progress", "On Hold").</li>
+        <li><strong>Remove Duplicates</strong> — select all columns ▸ Home ▸ Remove Rows ▸ <strong>Remove Duplicates</strong>. The messy file has exact-duplicate rows; this is the step that drops them. <em>(Tip: to dedupe by a key like Order ID instead, select just that column first.)</em></li>
+        <li><em>Country</em> ▸ Transform ▸ <strong>Fill ▸ Down</strong> (or Replace blanks) to patch empty cells.</li>
+        <li>Home ▸ <strong>Close &amp; Load</strong>.</li>
       </ol>
-      <p>Now re-run it against any future export: same eight steps, zero re-work.</p>
+      <p><strong>Why this matters:</strong> next month, drop in the new export and click <em>Refresh</em> — all eight steps replay, including the de-duplication. Zero manual cleanup.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<!-- ===================== GUIDED PRACTICE ===================== -->
+<section><div class="wrap">
+  <span class="eyebrow">Guided practice</span>
+  <h2 style="font-size:2rem;margin:.2em 0 .3em">Two workbooks, two kinds of drill</h2>
+  <p class="lead">Do these on your own first, then open the key. The key tells you <em>which</em> function or step solves it and why — that's the part worth remembering.</p>
+
+  <div class="grid cols-2" style="margin:14px 0 26px">
+    <div class="card"><h3>📊 Analysis drills</h3>
+      <p>Use the clean <strong>Training workbook</strong> (the prompts are on its <span class="mono">TASKS</span> tab, data on <span class="mono">Projects</span>).</p>
+      <p><a class="dl" href="assets/data/dpm_projects.xlsx" download>⬇ Training workbook (.xlsx)</a></p>
+    </div>
+    <div class="card"><h3>🧹 Cleaning drill</h3>
+      <p>Use the <strong>Messy workbook</strong> with Power Query — full step key is in the Power Query section above.</p>
+      <p><a class="dl ghost" href="assets/data/dpm_messy_data.xlsx" download>⬇ Messy workbook (.xlsx)</a></p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:10px">Analysis drills — work them, then reveal the key</h3>
+
+  <div class="try"><p class="q">Drill 1 · How many orders are <strong>On Hold</strong> right now?</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p>Reach for <strong>COUNTIF</strong> — count cells in one column that match one condition.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=COUNTIF(H2:H73,"On Hold")</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 2 · Total <strong>Revenue (EUR)</strong> of all Delivered orders.</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p><strong>SUMIF</strong> — sum one column where another column matches a condition. (Criteria range first, then criteria, then the range to sum.)</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SUMIF(H2:H73,"Delivered",O2:O73)</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 3 · Total revenue of <strong>High-priority</strong> orders that are <strong>not Cancelled</strong>.</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p>Two conditions → <strong>SUMIFS</strong>. Note the <span class="mono">"&lt;&gt;Cancelled"</span> operator for "not equal to".</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SUMIFS(O2:O73, Q2:Q73,"High", H2:H73,"<>Cancelled")</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 4 · Return the <strong>Status</strong> of order <span class="mono">10-1735122</span> — and don't let it break if someone inserts a column.</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p>Use <strong>XLOOKUP</strong> (or INDEX/MATCH). Both point at columns directly, so an inserted column won't shift the result. Avoid VLOOKUP with a hard-coded column number here — that's exactly what breaks.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=XLOOKUP("10-1735122", A2:A73, H2:H73)</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 5 · Look up an order's <strong>Customer</strong> by Order ID, with a friendly message if the ID doesn't exist.</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p>XLOOKUP has a built-in "if not found" argument — no need to wrap it in IFERROR (which would also hide real errors).</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=XLOOKUP(T1, A2:A73, B2:B73, "No order with that ID")</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 6 · Flag every row as <strong>Late / On time / Not delivered yet</strong> (Actual vs Target Go-Live).</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p>A <strong>nested IF</strong>: first test whether it's delivered at all, then compare the two dates.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=IF(M2="","Not delivered yet", IF(M2>L2,"Late","On time"))</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 7 · A self-updating, <strong>duplicate-free, A–Z</strong> list of every Customer.</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p><strong>UNIQUE</strong> strips duplicates, <strong>SORT</strong> orders them — and because they spill, the list rebuilds itself when the data changes. No "Remove Duplicates" button to re-run.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SORT(UNIQUE(B2:B73))</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 8 · Spill a table of <strong>only EMEA + Delivered</strong> orders — Order ID, Customer, Revenue.</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p><strong>FILTER</strong> with two conditions multiplied together (<span class="mono">*</span> = AND). Use <strong>HSTACK</strong> to choose just the three columns you want.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=FILTER(HSTACK(A2:A73,B2:B73,O2:O73), (F2:F73="EMEA")*(H2:H73="Delivered"), "None")</span></div>
+      <p class="hint" style="color:var(--muted);font-size:.85rem">No HSTACK? Use <span class="mono">CHOOSE({1,2,3},A2:A73,B2:B73,O2:O73)</span> in its place.</p>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 9 · Total revenue of <strong>Delivered EMEA</strong> orders — in <strong>one formula</strong>, no helper column.</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p><strong>SUMIFS</strong> handles it directly. (SUMPRODUCT is the old-school alternative: <span class="mono">=SUMPRODUCT((H2:H73="Delivered")*(F2:F73="EMEA")*O2:O73)</span>.)</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SUMIFS(O2:O73, H2:H73,"Delivered", F2:F73,"EMEA")</span></div>
+    </div></details>
+  </div>
+
+  <div class="try"><p class="q">Drill 10 · A <strong>PivotTable</strong>: Revenue by Region (rows) × Service Type (columns).</p>
+    <details class="reveal"><summary>Show the key</summary><div class="ans">
+      <p>Not a formula — a tool. Click any cell in the data ▸ <strong>Insert ▸ PivotTable</strong>. Then drag fields: <strong>Region → Rows</strong>, <strong>Service Type → Columns</strong>, <strong>Revenue (EUR) → Values</strong> (set it to <em>Sum</em>, not Count). Right-click a value ▸ Number Format for clean euros.</p>
     </div></details>
   </div>
 </div></section>
@@ -413,30 +512,61 @@ R2 :  =O2/$O$74      // then format column R as Percentage, fill down</span></di
 <!-- ===================== QUIZ ===================== -->
 <section><div class="wrap">
   <span class="eyebrow">Check yourself</span>
-  <h2 style="font-size:2rem;margin:.2em 0 .3em">Quick quiz</h2>
+  <h2 style="font-size:2rem;margin:.2em 0 .3em">Quiz — six to test your judgement</h2>
+  <p class="lead">These aren't "which button" questions — each one is a small scenario. Pick the answer a confident Excel user would defend.</p>
 
   <div class="quiz">
-    <p class="q" style="font-weight:600">1. You need the total revenue for Delivered orders in EMEA. Which is right?</p>
+    <p class="q" style="font-weight:600">1. You need the total revenue for <strong>Delivered orders in EMEA</strong>. Which is right?</p>
     <button class="opt">=SUMIF(O2:O73,"Delivered",F2:F73)</button>
     <button class="opt" data-correct="1">=SUMIFS(O2:O73, H2:H73,"Delivered", F2:F73,"EMEA")</button>
     <button class="opt">=SUM(O2:O73, "Delivered","EMEA")</button>
-    <p class="fb" data-msg="SUMIFS puts the sum range first, then criteria pairs (column, value)."></p>
+    <button class="opt">=SUMIF(O2:O73, H2:H73&F2:F73, "DeliveredEMEA")</button>
+    <p class="fb" data-msg="SUMIFS puts the sum range first, then criteria pairs (column, value). SUMIF only takes one condition, so it can't filter on both Status and Region."></p>
   </div>
 
   <div class="quiz">
-    <p class="q" style="font-weight:600">2. A colleague inserts a column inside your lookup block and the result breaks. Which function was most likely used?</p>
-    <button class="opt" data-correct="1">VLOOKUP with a fixed column number</button>
+    <p class="q" style="font-weight:600">2. A colleague inserts a column inside your lookup block and the result silently shows the <strong>wrong</strong> value. Which function was almost certainly used?</p>
+    <button class="opt" data-correct="1">VLOOKUP with a hard-coded column number</button>
     <button class="opt">XLOOKUP</button>
     <button class="opt">INDEX/MATCH</button>
-    <p class="fb" data-msg="VLOOKUP's hard-coded column index doesn't move when columns are inserted. XLOOKUP and INDEX/MATCH reference columns directly, so they survive."></p>
+    <button class="opt">FILTER</button>
+    <p class="fb" data-msg="VLOOKUP's fixed column index (e.g. 8) keeps pointing at the 8th column even after a new column shifts everything — so it returns a neighbouring column's value with no error. XLOOKUP and INDEX/MATCH reference columns directly and survive."></p>
   </div>
 
   <div class="quiz">
-    <p class="q" style="font-weight:600">3. You want a self-maintaining, duplicate-free, sorted list of customers. Best choice?</p>
-    <button class="opt">Remove Duplicates button, then sort manually</button>
+    <p class="q" style="font-weight:600">3. You want a <strong>self-maintaining</strong>, duplicate-free, sorted list of customers that updates as rows are added. Best choice?</p>
+    <button class="opt">Data ▸ Remove Duplicates, then sort the result manually</button>
     <button class="opt" data-correct="1">=SORT(UNIQUE(B2:B73))</button>
-    <button class="opt">=IF(COUNTIF(...))</button>
-    <p class="fb" data-msg="UNIQUE + SORT spill a live list that updates when the data changes — no manual re-running."></p>
+    <button class="opt">=IF(COUNTIF($B$2:B2,B2)=1,B2,"")</button>
+    <button class="opt">A PivotTable with Customer in Rows</button>
+    <p class="fb" data-msg="SORT(UNIQUE()) spills a live list that recalculates when data changes. Remove Duplicates is a one-off action you'd have to re-run; a PivotTable works but needs a manual Refresh and is heavier for a simple list."></p>
+  </div>
+
+  <div class="quiz">
+    <p class="q" style="font-weight:600">4. In the <strong>messy</strong> file, <span class="mono">FTE Days</span> shows values like <span class="mono">7,7</span> and your <span class="mono">SUM</span> ignores them or errors. What's the real problem?</p>
+    <button class="opt">The numbers are too small to sum</button>
+    <button class="opt" data-correct="1">They're text, because the comma decimal isn't recognised as a number</button>
+    <button class="opt">SUM can't handle decimals</button>
+    <button class="opt">The column needs to be widened first</button>
+    <p class="fb" data-msg="A comma-decimal like 7,7 imported under a non-matching locale stays as text, and SUM skips text. Fix it in Power Query: Replace ',' with '.', then set the column type to Decimal Number."></p>
+  </div>
+
+  <div class="quiz">
+    <p class="q" style="font-weight:600">5. You wrote <span class="mono">=XLOOKUP(T1, A2:A73, B2:B73)</span>. When the ID in T1 doesn't exist you get <span class="mono">#N/A</span>. The <strong>cleanest</strong> fix?</p>
+    <button class="opt">Wrap the whole thing in IFERROR(...,"Not found")</button>
+    <button class="opt" data-correct="1">Add XLOOKUP's 4th argument: =XLOOKUP(T1,A2:A73,B2:B73,"Not found")</button>
+    <button class="opt">Switch to VLOOKUP</button>
+    <button class="opt">Sort column A first</button>
+    <p class="fb" data-msg="XLOOKUP has a built-in if_not_found argument — cleaner and safer than IFERROR, which would also swallow genuine errors (like a broken reference) and hide a real bug."></p>
+  </div>
+
+  <div class="quiz">
+    <p class="q" style="font-weight:600">6. You import a folder of weekly exports and clean them in Power Query. Next week you drop in a new file. What do you do to get the cleaned result?</p>
+    <button class="opt">Re-do every cleaning step on the new file</button>
+    <button class="opt">Copy-paste the new rows under the old ones</button>
+    <button class="opt" data-correct="1">Click Data ▸ Refresh All — the recorded steps replay automatically</button>
+    <button class="opt">Rebuild the query from scratch</button>
+    <p class="fb" data-msg="That's the whole point of Power Query: the Applied Steps are a recorded recipe. Refresh re-runs them against the new source — including type changes, trims and Remove Duplicates — with no manual work."></p>
   </div>
 </div></section>
 

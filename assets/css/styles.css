@@ -22,6 +22,10 @@ body[data-theme="flow"]{
   --accent:#0066FF; --accent-2:#491A8B; --ink:#10193A; --ink-soft:#2C3A6B;
   --bg:#F5F7FF; --surface:#FFFFFF; --surface-2:#ECF0FF; --line:#DCE3FF;
 }
+body[data-theme="data"]{
+  --accent:#6D28D9; --accent-2:#A78BFA; --ink:#1E1B33; --ink-soft:#46406B;
+  --bg:#FAF8FF; --surface:#FFFFFF; --surface-2:#F1ECFB; --line:#E4DCF6;
+}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -198,10 +202,25 @@ body[data-theme="powerbi"] .dl{color:#1a1a1a}
 .res .lvl.mid{color:#9a6700;border-color:#9a6700}
 .res .lvl.adv{color:#cf222e;border-color:#cf222e}
 .res .why{color:var(--ink-soft);font-size:.94rem;margin:6px 0 0}
-.res .src{color:var(--accent);font:600 .82rem/1 "JetBrains Mono";margin-top:8px;display:inline-block}
+.res .src{color:var(--muted);font:600 .8rem/1 "JetBrains Mono";margin-top:9px;display:inline-block;opacity:.85}
+.res:hover .src{color:var(--accent)}
 body[data-theme="powerbi"] .res .lvl.beg{color:#46c46a;border-color:#46c46a}
 body[data-theme="powerbi"] .res .lvl.mid{color:#F2C811;border-color:#F2C811}
 body[data-theme="powerbi"] .res .lvl.adv{color:#ff7b72;border-color:#ff7b72}
+
+/* ---------- figures / diagrams ---------- */
+.figure{margin:18px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:20px;box-shadow:var(--shadow);overflow:hidden}
+.figure svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.figure .cap{margin:14px auto 0;max-width:640px;text-align:center;color:var(--ink-soft);font-size:.92rem}
+.figure .cap b{color:var(--ink)}
+.term{display:inline-block;font:700 .82rem/1 "JetBrains Mono";padding:5px 10px;border-radius:8px;
+  background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);margin:2px 3px 2px 0}
+.deflist{display:grid;gap:10px;margin:14px 0}
+.deflist .d{border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0;padding:10px 14px}
+.deflist .d b{font-family:"JetBrains Mono";color:var(--accent)}
+.compare-tag{display:inline-block;font:700 .72rem/1 "JetBrains Mono";text-transform:uppercase;letter-spacing:.04em;
+  padding:5px 10px;border-radius:999px;margin-bottom:8px}
 
 /* progress */
 .scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}

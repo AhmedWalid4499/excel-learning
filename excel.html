@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel — DPM Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-theme="excel">
+<div class="scrollbar"></div>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="dot"></span> DPM Learning Hub</a>
+  <button class="menu-btn" aria-label="Menu">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="excel.html" aria-current="page">Excel</a>
+    <a href="powerbi.html">Power BI</a>
+    <a href="powerautomate.html">Power Automate</a>
+    <a href="courses.html">Courses</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tool-badge"><span class="glyph">X</span> Microsoft Excel</span>
+  <h1>Excel, from first<br>formula to dynamic arrays.</h1>
+  <p class="lead">Excel is where most delivery analysis starts. This track builds in three tiers — start at the basics, level up to lookups and PivotTables, then reach for the modern array functions. Every example uses the sample workbook, so download it and follow along in a real sheet.</p>
+  <div class="pills" style="margin-top:22px">
+    <a class="dl" href="assets/data/dpm_projects.xlsx" download>⬇ Sample workbook (.xlsx)</a>
+    <a class="dl ghost" href="assets/data/dpm_projects.csv" download>⬇ CSV</a>
+    <a class="dl ghost" href="assets/data/dpm_messy_data.csv" download>⬇ Messy CSV (for Power Query)</a>
+  </div>
+  <p class="hint" style="color:var(--muted);font-size:.9rem;margin-top:14px">The data lives on the <strong>Projects</strong> sheet, columns A–Q, rows 2–73. Make a Table out of it (<kbd>Ctrl</kbd>+<kbd>T</kbd>) before you start — you'll see why below.</p>
+</div></header>
+
+<section><div class="wrap">
+  <span class="eyebrow">Functions by level</span>
+  <h2 style="font-size:2rem;margin:.2em 0 .2em">Build your formula vocabulary</h2>
+  <p class="lead">Pick a tier. Each function has a worked example on the sample data and a task to try yourself before revealing the answer.</p>
+
+  <div class="tiers" data-tiers="x" role="tablist">
+    <button class="tier-btn" data-tier="basic" aria-selected="true"><span class="lvl">LVL 1</span>Basic</button>
+    <button class="tier-btn" data-tier="inter" aria-selected="false"><span class="lvl">LVL 2</span>Intermediate</button>
+    <button class="tier-btn" data-tier="adv" aria-selected="false"><span class="lvl">LVL 3</span>Advanced</button>
+  </div>
+
+  <!-- ===================== BASIC ===================== -->
+  <div data-tier-panel="x" data-tier="basic" class="tier-panel active">
+
+    <details class="lesson" open><summary><span class="caret">▸</span><span class="fn">SUM / AVERAGE / COUNT</span> The starter pack <span class="tag">Basic</span></summary>
+    <div class="body">
+      <p><strong>SUM</strong> adds numbers, <strong>AVERAGE</strong> means them, <strong>COUNT</strong> counts cells that contain numbers, and <strong>COUNTA</strong> counts cells that aren't empty (text included).</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SUM(O2:O73)        // total revenue
+=AVERAGE(N2:N73)    // average FTE days
+=COUNTA(A2:A73)     // how many orders (counts text Order IDs)</span></div>
+      <p>Use <strong>COUNT</strong> when you're counting a number column, <strong>COUNTA</strong> when you're counting rows by a text key like Order ID.</p>
+      <div class="try"><p class="q">Try it</p>
+        <p>How much total Revenue (EUR) is in the dataset, and how many orders are there in total?</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=SUM(O2:O73)
+=COUNTA(A2:A73)</span></div>
+          <p>Revenue lives in column O, Order IDs in column A. <code>COUNTA</code> beats <code>COUNT</code> here because Order IDs are text (<span class="mono">10-1735&hellip;</span>).</p>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">MIN / MAX</span> Find the extremes <span class="tag">Basic</span></summary>
+    <div class="body">
+      <p>Return the smallest and largest number in a range. Handy for "biggest order" or "earliest date".</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=MAX(O2:O73)   // largest order value
+=MIN(K2:K73)   // earliest Order Date</span></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>What is the largest single order value, and the highest number of APs migrated in any one order?</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=MAX(O2:O73)   // Revenue column
+=MAX(P2:P73)   // APs Migrated column</span></div>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">IF</span> Make a decision <span class="tag">Basic</span></summary>
+    <div class="body">
+      <p>The logic workhorse: <span class="mono">=IF(test, value_if_true, value_if_false)</span>.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=IF(H2="Delivered","Closed","Open")
+=IF(O2>20000,"High value","Standard")</span></div>
+      <div class="note"><span class="ic">i</span><div>Comparison operators: <span class="mono">=</span> equals, <span class="mono">&lt;&gt;</span> not equal, <span class="mono">&gt;= &lt;=</span> at least / at most.</div></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>Add a column that flags an order as <em>"Late"</em> if Actual Go-Live (M) is after Target Go-Live (L), otherwise <em>"On time"</em>. Watch out for blank Actual dates.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=IF(M2="","Not delivered yet",IF(M2>L2,"Late","On time"))</span></div>
+          <p>A blank Actual Go-Live means the order isn't delivered, so we test for <code>""</code> first to avoid mislabelling it.</p>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">&amp; / TEXTJOIN</span> Stick text together <span class="tag">Basic</span></summary>
+    <div class="body">
+      <p>The <span class="mono">&amp;</span> operator glues text. <strong>TEXTJOIN</strong> does the same with a delimiter and can ignore blanks.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=B2&" — "&D2                         // "SKF Industrial — Gothenburg"
+=TEXTJOIN(" / ",TRUE,C2,E2,G2)       // "SEGOT / Sweden / LAN Refresh"</span></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>Build a one-line label for each order: <em>Customer (Site Code) – Service Type</em>.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=B2&" ("&C2&") – "&G2</span></div>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">$ absolute references</span> Lock a cell <span class="tag">Basic</span></summary>
+    <div class="body">
+      <p>When you copy a formula down, references shift. A dollar sign locks a row or column so it doesn't move. <span class="mono">$O$2</span> locks both; <span class="mono">O$2</span> locks the row only; <span class="mono">$O2</span> locks the column only.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=O2/$O$74     // each order's share of the grand total in O74</span></div>
+      <div class="note"><span class="ic">⌨</span><div>Press <kbd>F4</kbd> while editing a reference to cycle through the lock options.</div></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>Put the grand total revenue in O74, then add a column showing each order's percentage of that total, formatted as a %.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">O74:  =SUM(O2:O73)
+R2 :  =O2/$O$74      // then format column R as Percentage, fill down</span></div>
+          <p>The <code>$O$74</code> stays put as you fill down, while <code>O2</code> walks to O3, O4&hellip;</p>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">ROUND</span> Tidy the decimals <span class="tag">Basic</span></summary>
+    <div class="body">
+      <p><span class="mono">=ROUND(number, digits)</span> — positive digits round after the decimal, <span class="mono">0</span> rounds to a whole number.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=ROUND(N2,0)              // FTE days to a whole number
+=ROUND(AVERAGE(N2:N73),1) // average FTE, one decimal</span></div>
+      <div class="note warn"><span class="ic">!</span><div>Rounding for <em>display</em> is better done with cell formatting — <code>ROUND</code> actually changes the value, which matters if you sum the results.</div></div>
+    </div></details>
+
+  </div>
+
+  <!-- ===================== INTERMEDIATE ===================== -->
+  <div data-tier-panel="x" data-tier="inter" class="tier-panel">
+
+    <details class="lesson" open><summary><span class="caret">▸</span><span class="fn">COUNTIF / SUMIF</span> Count &amp; total with a condition <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p>Add one criterion to a count or a sum.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=COUNTIF(H2:H73,"Delivered")          // how many delivered orders
+=SUMIF(G2:G73,"LAN Refresh",O2:O73)   // total revenue from LAN Refresh</span></div>
+      <p>Pattern for SUMIF: <span class="mono">=SUMIF(range_to_test, criteria, range_to_add)</span>.</p>
+      <div class="try"><p class="q">Try it</p>
+        <p>How many orders are <em>On Hold</em>, and what is the total revenue for the <em>EMEA</em> region?</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=COUNTIF(H2:H73,"On Hold")
+=SUMIF(F2:F73,"EMEA",O2:O73)</span></div>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">COUNTIFS / SUMIFS / AVERAGEIFS</span> Many conditions <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p>The <em>-IFS</em> versions take multiple criteria pairs. Note the argument order flips: in <strong>SUMIFS</strong> the sum range comes <em>first</em>.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SUMIFS(O2:O73, G2:G73,"SD-WAN Migration", F2:F73,"APAC")
+=COUNTIFS(H2:H73,"Delivered", I2:I73,"Ahmed El Bourgy")
+=AVERAGEIFS(N2:N73, G2:G73,"LAN Refresh")</span></div>
+      <div class="note"><span class="ic">i</span><div>Criteria can use wildcards and operators in quotes: <span class="mono">"&gt;20000"</span>, <span class="mono">"&lt;&gt;Cancelled"</span>, <span class="mono">"SE*"</span> (starts with SE).</div></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>What is the total revenue of <em>High</em> priority orders that are <em>not</em> Cancelled?</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=SUMIFS(O2:O73, Q2:Q73,"High", H2:H73,"<>Cancelled")</span></div>
+          <p>Priority is column Q, Status is column H. <code>"&lt;&gt;Cancelled"</code> means "not equal to Cancelled".</p>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">XLOOKUP</span> The modern lookup <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p><strong>XLOOKUP</strong> replaces VLOOKUP. It looks up a value and returns a matching value from another column — in any direction, with a clean "if not found" option.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])
+
+=XLOOKUP("10-1735122", A2:A73, B2:B73, "Not found")
+   // returns the Customer for that Order ID</span></div>
+      <p>It works right-to-left too, unlike VLOOKUP, because you point at the lookup and return columns separately.</p>
+      <div class="try"><p class="q">Try it</p>
+        <p>Given an Order ID typed in cell <span class="mono">T1</span>, return its Status and its DPM.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=XLOOKUP(T1, A2:A73, H2:H73, "No such order")   // Status
+=XLOOKUP(T1, A2:A73, I2:I73, "No such order")   // DPM</span></div>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">VLOOKUP &amp; INDEX/MATCH</span> The classics <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p>You'll still meet these in older files. <strong>VLOOKUP</strong> searches the first column of a block and returns a column to its <em>right</em>:</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=VLOOKUP("10-1735122", A2:Q73, 8, FALSE)
+   // 8 = the 8th column of the block (Status). FALSE = exact match.</span></div>
+      <p><strong>INDEX/MATCH</strong> is more flexible — it can look in any direction and survives inserted columns:</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=INDEX(H2:H73, MATCH("10-1735122", A2:A73, 0))
+   // MATCH finds the row, INDEX returns the Status from it. 0 = exact.</span></div>
+      <div class="note warn"><span class="ic">!</span><div>VLOOKUP's column number breaks if someone inserts a column. Prefer <code>XLOOKUP</code> or <code>INDEX/MATCH</code> in anything you'll maintain.</div></div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">IFERROR</span> Catch the #N/A <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p>Wrap any formula to replace errors with something friendly.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=IFERROR(XLOOKUP(T1,A2:A73,B2:B73), "Check the Order ID")</span></div>
+      <p>With XLOOKUP you'd usually use its built-in 4th argument instead; <code>IFERROR</code> shines around division and older lookups.</p>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">TEXT &amp; date functions</span> Format and slice dates <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p>Dates are just numbers under the hood. Pull pieces out, or do date maths.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=YEAR(K2)   =MONTH(K2)   =DAY(K2)
+=M2-L2                      // days late/early (Actual minus Target)
+=TEXT(K2,"mmm yyyy")        // "Mar 2025"  — for grouping/labels
+=NETWORKDAYS(K2,L2)         // working days between order and target</span></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>For each delivered order, how many days early or late was it? Then label the month of each Order Date as e.g. "Jan 2025".</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=IF(M2="","",M2-L2)        // negative = early, positive = late
+=TEXT(K2,"mmm yyyy")</span></div>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">PivotTables</span> Summarise without formulas <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p>A PivotTable groups and totals data by drag-and-drop — no formulas needed. With the data selected: <strong>Insert ▸ PivotTable</strong>.</p>
+      <table class="tbl">
+        <thead><tr><th>Drop zone</th><th>What to put there</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Rows</td><td>Region, then Service Type</td><td>One block per region, broken down by service</td></tr>
+          <tr><td>Values</td><td>Revenue (EUR) → Sum</td><td>Totals in the grid</td></tr>
+          <tr><td>Values</td><td>Order ID → Count</td><td>Number of orders</td></tr>
+          <tr><td>Filters / Slicers</td><td>Status</td><td>Toggle Delivered vs all</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><span class="ic">i</span><div>Right-click a value ▸ <em>Show Values As ▸ % of Grand Total</em> turns raw totals into shares. Add a <strong>Slicer</strong> (PivotTable Analyze ▸ Insert Slicer) for clickable filters.</div></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>Build a PivotTable showing <em>total revenue</em> and <em>order count</em> by <em>Customer</em>, sorted highest revenue first, filtered to Delivered orders only.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <p>Rows = <strong>Customer</strong>. Values = <strong>Revenue (Sum)</strong> and <strong>Order ID (Count)</strong>. Add <strong>Status</strong> as a slicer or filter and pick <em>Delivered</em>. Click the revenue total's dropdown ▸ <em>Sort Largest to Smallest</em>.</p>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">Conditional formatting</span> Let the sheet flag things <span class="tag">Intermediate</span></summary>
+    <div class="body">
+      <p><strong>Home ▸ Conditional Formatting</strong>. Colour cells by rule, add data bars or icon sets, or write a formula rule.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">// Highlight late deliveries — "Use a formula" rule, applied to the row:
+=AND($M2<>"", $M2>$L2)</span></div>
+      <p>Lock the column with <span class="mono">$</span> (so the whole row highlights), but leave the row number free so the rule walks down.</p>
+    </div></details>
+
+  </div>
+
+  <!-- ===================== ADVANCED ===================== -->
+  <div data-tier-panel="x" data-tier="adv" class="tier-panel">
+
+    <details class="lesson" open><summary><span class="caret">▸</span><span class="fn">FILTER</span> Return whole rows by condition <span class="tag">Advanced</span></summary>
+    <div class="body">
+      <p>A dynamic array function: returns every row that matches, spilling automatically. No dragging.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=FILTER(A2:Q73, (F2:F73="EMEA")*(H2:H73="Delivered"),
+        "No matches")
+   // multiply conditions for AND, add (+) them for OR</span></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>Spill a list of every High-priority order that is still <em>In Progress</em> or <em>Staging</em>.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=FILTER(A2:Q73, (Q2:Q73="High")*((H2:H73="In Progress")+(H2:H73="Staging")), "None")</span></div>
+          <p><code>*</code> is AND, <code>+</code> is OR. Wrap the OR group in its own parentheses.</p>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">UNIQUE / SORT / SORTBY</span> Lists that maintain themselves <span class="tag">Advanced</span></summary>
+    <div class="body">
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SORT(UNIQUE(B2:B73))                 // distinct customers, A–Z
+=SORTBY(A2:A73, O2:O73, -1)           // Order IDs sorted by revenue, high→low</span></div>
+      <p>Combine them: a clean dropdown source, a top-N list, a deduped lookup table — all live.</p>
+      <div class="try"><p class="q">Try it</p>
+        <p>Produce a sorted, duplicate-free list of every Country in the data.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=SORT(UNIQUE(E2:E73))</span></div>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">LET</span> Name your steps <span class="tag">Advanced</span></summary>
+    <div class="body">
+      <p><strong>LET</strong> assigns names to intermediate results — formulas become readable and faster (each value is computed once).</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=LET(
+   rev,   O2:O73,
+   status,H2:H73,
+   live,  FILTER(rev, status="Delivered"),
+   AVERAGE(live)
+)
+   // average revenue of delivered orders, written legibly</span></div>
+      <div class="note"><span class="ic">i</span><div>Pattern: pairs of <em>name, value</em>, then a final expression that uses them.</div></div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">LAMBDA</span> Build your own function <span class="tag">Advanced</span></summary>
+    <div class="body">
+      <p><strong>LAMBDA</strong> turns a formula into a reusable function. Define it once in <em>Name Manager</em> (Formulas ▸ Define Name), then call it like any built-in.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">// Name: DaysLate   Refers to:
+=LAMBDA(target, actual, IF(actual="","",actual-target))
+
+// then in the sheet:
+=DaysLate(L2, M2)</span></div>
+      <p>Pair with <strong>MAP</strong>, <strong>BYROW</strong> or <strong>REDUCE</strong> to apply a LAMBDA across a whole array at once.</p>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">SUMPRODUCT</span> Weighted &amp; multi-condition maths <span class="tag">Advanced</span></summary>
+    <div class="body">
+      <p>Multiplies arrays element-by-element then sums — great for weighted averages and conditions in older Excel.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SUMPRODUCT((F2:F73="EMEA")*(H2:H73="Delivered")*O2:O73)
+   // total delivered EMEA revenue, no SUMIFS needed
+=SUMPRODUCT(N2:N73, O2:O73)/SUM(N2:N73)
+   // revenue weighted by FTE days</span></div>
+      <div class="try"><p class="q">Try it</p>
+        <p>Use SUMPRODUCT to count how many orders are both <em>Wireless Migration</em> and have more than 50 APs migrated.</p>
+        <details class="reveal"><summary>Show answer</summary><div class="ans">
+          <div class="code"><button class="copy">Copy</button><span class="code-text">=SUMPRODUCT((G2:G73="Wireless Migration")*(P2:P73>50))</span></div>
+        </div></details>
+      </div>
+    </div></details>
+
+    <details class="lesson"><summary><span class="caret">▸</span><span class="fn">Tables &amp; structured references</span> Stop hard-coding ranges <span class="tag">Advanced</span></summary>
+    <div class="body">
+      <p>Convert your range to a Table (<kbd>Ctrl</kbd>+<kbd>T</kbd>), name it <em>Projects</em>, and formulas read like English — and auto-expand when rows are added.</p>
+      <div class="code"><button class="copy">Copy</button><span class="code-text">=SUM(Projects[Revenue (EUR)])
+=SUMIFS(Projects[Revenue (EUR)], Projects[Region],"EMEA")
+=COUNTIFS(Projects[Status],"Delivered")</span></div>
+      <div class="note"><span class="ic">✓</span><div>This is the single biggest upgrade to a messy workbook: no more <span class="mono">O2:O73</span> that silently misses new rows.</div></div>
+    </div></details>
+
+  </div>
+</div></section>
+
+<!-- ===================== TIPS ===================== -->
+<section style="background:var(--surface-2)"><div class="wrap">
+  <span class="eyebrow">Tips &amp; tricks</span>
+  <h2 style="font-size:2rem;margin:.2em 0 .3em">Small moves, big time savings</h2>
+  <div class="grid cols-2">
+    <div class="card"><h3>Flash Fill <kbd>Ctrl</kbd>+<kbd>E</kbd></h3><p>Type the result you want in one cell (e.g. an initials code), start the next, and Excel detects the pattern and fills the rest. Perfect for splitting or reformatting text without formulas.</p></div>
+    <div class="card"><h3>Tables <kbd>Ctrl</kbd>+<kbd>T</kbd></h3><p>Turns a range into a self-expanding, filterable, named object. Formulas referencing it auto-grow with new rows.</p></div>
+    <div class="card"><h3>Freeze panes</h3><p>View ▸ Freeze Panes ▸ Freeze Top Row so headers stay visible while you scroll 72 rows of orders.</p></div>
+    <div class="card"><h3>Paste Special <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></h3><p>Paste <em>Values</em> to drop formulas, or <em>Transpose</em> to flip rows and columns.</p></div>
+    <div class="card"><h3>Quick fill down <kbd>Ctrl</kbd>+<kbd>D</kbd></h3><p>Select a cell plus the range below it and fill the formula down instantly. <kbd>Ctrl</kbd>+<kbd>R</kbd> fills right.</p></div>
+    <div class="card"><h3>Jump &amp; select</h3><p><kbd>Ctrl</kbd>+<kbd>↓</kbd> jumps to the bottom of a column; add <kbd>Shift</kbd> to select on the way. <kbd>Ctrl</kbd>+<kbd>;</kbd> stamps today's date.</p></div>
+  </div>
+</div></section>
+
+<!-- ===================== WEB DATA ===================== -->
+<section><div class="wrap">
+  <span class="eyebrow">Data from the web</span>
+  <h2 style="font-size:2rem;margin:.2em 0 .3em">Pull live data into a sheet</h2>
+  <p class="lead">Excel can read tables straight off a web page or an online file and refresh them on demand — no copy-paste.</p>
+  <div class="grid cols-2">
+    <div class="card"><h3>From a web page</h3>
+      <p><strong>Data ▸ Get Data ▸ From Other Sources ▸ From Web</strong>. Paste the URL, and the Navigator shows any tables Excel finds. Pick one, <em>Transform</em> to clean it, then <em>Load</em>.</p>
+      <p>It lands as a query you can refresh with <strong>Data ▸ Refresh All</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd>).</p>
+    </div>
+    <div class="card"><h3>From a file or folder</h3>
+      <p><strong>Data ▸ Get Data ▸ From File</strong> reads a CSV, another workbook, or an entire <em>folder</em> of files — combining them into one table automatically. Great for "every weekly export in this folder".</p>
+    </div>
+  </div>
+  <div class="note"><span class="ic">i</span><div>Anything you import this way becomes a <strong>Power Query</strong> — which is exactly the next section.</div></div>
+</div></section>
+
+<!-- ===================== POWER QUERY ===================== -->
+<section style="background:var(--surface-2)"><div class="wrap">
+  <span class="eyebrow">Power Query</span>
+  <h2 style="font-size:2rem;margin:.2em 0 .3em">Clean once, refresh forever</h2>
+  <p class="lead">Power Query (Data ▸ Get &amp; Transform) records every cleaning step you take. Next month, point it at the new file and click Refresh — all your steps replay automatically. This is the antidote to repetitive manual cleanup.</p>
+
+  <div class="card" style="margin:18px 0">
+    <h3>The mental model</h3>
+    <p>You're not editing data — you're recording a <strong>recipe</strong>. Each action becomes a step in the <em>Applied Steps</em> list on the right. The steps run top to bottom every refresh, so the source can change but your cleaning stays.</p>
+  </div>
+
+  <h3 style="margin-top:30px">Common steps you'll use constantly</h3>
+  <table class="tbl">
+    <thead><tr><th>Goal</th><th>Where</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Promote headers</td><td>Home / Transform</td><td>Use the first row as column names</td></tr>
+      <tr><td>Change type</td><td>Transform ▸ Data Type</td><td>Set Date, Whole Number, Text — fixes text-dates and EU decimals</td></tr>
+      <tr><td>Trim / Clean / Lowercase</td><td>Transform ▸ Format</td><td>Strip stray spaces and unify casing ("EMEA" vs " emea ")</td></tr>
+      <tr><td>Remove duplicates</td><td>Home ▸ Remove Rows</td><td>Drop repeated rows by selected columns</td></tr>
+      <tr><td>Replace / Fill down</td><td>Transform</td><td>Patch blanks; carry a value down into empty cells</td></tr>
+      <tr><td>Split / Merge columns</td><td>Transform</td><td>Break "City, Country" apart or join codes together</td></tr>
+      <tr><td>Unpivot</td><td>Transform ▸ Unpivot</td><td>Turn wide month-columns into tidy rows — essential for charts</td></tr>
+      <tr><td>Group By</td><td>Transform ▸ Group By</td><td>Summarise (sum revenue per region) right inside the query</td></tr>
+      <tr><td>Merge / Append queries</td><td>Home</td><td>Merge = join on a key (like a lookup); Append = stack tables on top of each other</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><span class="ic">i</span><div>Behind the steps is the <strong>M</strong> language (View ▸ Advanced Editor). You rarely write it by hand at first, but it's worth peeking to see what each click generated.</div></div>
+
+  <div class="try"><p class="q">Try it — the messy file</p>
+    <p>Open a blank workbook ▸ <strong>Data ▸ From Text/CSV</strong> ▸ pick <span class="mono">dpm_messy_data.csv</span>. In the Power Query editor, fix it: promote headers, set <em>Order Date</em> to Date, set <em>FTE Days</em> to Decimal, <em>Trim</em> &amp; <em>Capitalize</em> the Customer column, set Status to lowercase then Capitalize, remove duplicate rows, and fill any blank Country. Then Close &amp; Load.</p>
+    <details class="reveal"><summary>Show the step order</summary><div class="ans">
+      <ol style="margin:.4em 0 .6em 1.1em">
+        <li><strong>Use First Row as Headers</strong> (Transform)</li>
+        <li>Select <em>Order Date</em> ▸ Data Type ▸ <strong>Date</strong> (using Locale → English UK so dd/mm/yyyy parses)</li>
+        <li>Select <em>FTE Days</em> ▸ Data Type ▸ <strong>Decimal Number</strong> (Replace Values "," → "." first if needed)</li>
+        <li>Select <em>Customer</em> ▸ Transform ▸ Format ▸ <strong>Trim</strong>, then <strong>Capitalize Each Word</strong></li>
+        <li>Select <em>Status</em> ▸ Format ▸ <strong>lowercase</strong> ▸ then <strong>Capitalize Each Word</strong> (normalises "in-progress", "DELIVERED")</li>
+        <li>Home ▸ <strong>Remove Rows ▸ Remove Duplicates</strong></li>
+        <li>Select <em>Country</em> ▸ Transform ▸ <strong>Fill ▸ Down</strong> (or Replace blanks)</li>
+        <li>Home ▸ <strong>Close &amp; Load</strong></li>
+      </ol>
+      <p>Now re-run it against any future export: same eight steps, zero re-work.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<!-- ===================== QUIZ ===================== -->
+<section><div class="wrap">
+  <span class="eyebrow">Check yourself</span>
+  <h2 style="font-size:2rem;margin:.2em 0 .3em">Quick quiz</h2>
+
+  <div class="quiz">
+    <p class="q" style="font-weight:600">1. You need the total revenue for Delivered orders in EMEA. Which is right?</p>
+    <button class="opt">=SUMIF(O2:O73,"Delivered",F2:F73)</button>
+    <button class="opt" data-correct="1">=SUMIFS(O2:O73, H2:H73,"Delivered", F2:F73,"EMEA")</button>
+    <button class="opt">=SUM(O2:O73, "Delivered","EMEA")</button>
+    <p class="fb" data-msg="SUMIFS puts the sum range first, then criteria pairs (column, value)."></p>
+  </div>
+
+  <div class="quiz">
+    <p class="q" style="font-weight:600">2. A colleague inserts a column inside your lookup block and the result breaks. Which function was most likely used?</p>
+    <button class="opt" data-correct="1">VLOOKUP with a fixed column number</button>
+    <button class="opt">XLOOKUP</button>
+    <button class="opt">INDEX/MATCH</button>
+    <p class="fb" data-msg="VLOOKUP's hard-coded column index doesn't move when columns are inserted. XLOOKUP and INDEX/MATCH reference columns directly, so they survive."></p>
+  </div>
+
+  <div class="quiz">
+    <p class="q" style="font-weight:600">3. You want a self-maintaining, duplicate-free, sorted list of customers. Best choice?</p>
+    <button class="opt">Remove Duplicates button, then sort manually</button>
+    <button class="opt" data-correct="1">=SORT(UNIQUE(B2:B73))</button>
+    <button class="opt">=IF(COUNTIF(...))</button>
+    <p class="fb" data-msg="UNIQUE + SORT spill a live list that updates when the data changes — no manual re-running."></p>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p>Excel track · DPM Learning Hub. Cell references assume the sample workbook (Projects sheet, rows 2–73). <a href="powerbi.html">Next up: Power BI →</a></p>
+</div></footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
